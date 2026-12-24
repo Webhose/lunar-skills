@@ -16,6 +16,7 @@ Use the `ask_dark_web` tool of the Lunar MCP server. It is read-only.
 
 ## How to call
 
+- Community plan: needs a verified domain, and has 10 questions a month, shared with Lunar Answers. Ask only what the user needs. On `You've used all 10 Lunar Answers questions`, show the message with its renewal date and upgrade link and stop asking. On `A verified domain is required`, ask the user to verify it in Lunar under Settings, API Key.
 - `question`: the question in plain language, at most 750 characters. Required.
 - `lookback_days`: 7, 30, 90 or 365. Omit it to let Lunar choose.
 - A call that returns an answer uses 1 Lunar Answers credit. Ask one complete question instead of several small ones, and do not call in parallel.

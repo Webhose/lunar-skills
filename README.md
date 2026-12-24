@@ -22,6 +22,19 @@ Or copy the folders under `skills/` into `.cursor/skills/`, `.claude/skills/` or
 
 ## Connect the tools
 
-A skill only guides the agent. The tools come from the Lunar MCP server at `https://api.lunarcyber.com/mcp`, with your
-Lunar API key sent as `Authorization: Bearer <key>`. A paid Lunar plan is required. Never put the key in a URL or in
+A skill only guides the agent. The tools come from the Lunar MCP server at `https://mcp.lunarcyber.com/mcp`, with your
+Lunar API key sent as `Authorization: Bearer <key>`. Paid plans connect directly; Community accounts must verify their first domain first (see below). Never put the key in a URL or in
 source control.
+
+## Community plan
+
+The API key, and so the MCP, unlocks after you verify your first domain. There are two separate monthly limits, renewing
+on the 1st (UTC):
+
+| Limit | Allowance | When it is used up |
+| --- | --- | --- |
+| Answers (`ask_dark_web`) | 10 questions, shared with Lunar Answers in the UI | `You've used all 10 Lunar Answers questions...` |
+| All event tools together | 10 calls, every page is one call | `You've used all 10 Lunar tool calls...` |
+
+`get_dark_web_answer` is not counted. Without a verified domain the server answers 403, `A verified domain is required`.
+The key does not work for direct API calls (403).

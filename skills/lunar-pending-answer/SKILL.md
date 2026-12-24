@@ -15,6 +15,7 @@ Use the `get_dark_web_answer` tool of the Lunar MCP server. It is read-only.
 
 ## How to call
 
+- Community plan: collecting an answer is not counted toward either monthly limit. On `A verified domain is required`, ask the user to verify it in Lunar under Settings, API Key.
 - `run_id`: from `ask_dark_web`. Required.
 - The call is free and waits up to 45 seconds. If it still returns `running`, call it again. Give up after about 3 minutes and tell the user the `run_id`.
 - Never call `ask_dark_web` again for the same question while it is running.
