@@ -17,8 +17,28 @@ Use the `search_discover` tool of the Lunar MCP server. It is read-only.
 ## How to call
 
 - Every page is one call against a monthly limit: request only what you need. Make the query specific, and ask for a larger `size` rather than more pages.
-- `query`: Cyber API syntax, for example `"acme.com" AND language:english`. On Essential leave it out, and send only `page` and `size`.
+- `query`: free text, operators and filters, for example `"acme.com" AND language:english`. See Query syntax below. On Essential leave it out, and send only `page` and `size`.
 - `since`, `to`: `YYYY-MM-DD`, by publication date. `sort`: relevancy or published.
+
+## Query syntax
+
+Operators: `AND`, `OR`, `NOT` (uppercase), `( )` to group, `"..."` for an exact phrase, `*` as a wildcard. Close every quote and bracket, or the call fails. Up to 4,000 characters.
+
+Filters are `field:value`, with no space after the colon. Use only these names and values:
+
+- Source: `extended.network` (tor, telegram, discord, openweb), `site.type` (chat, discussions, market, news, blogs), `site.domain` (`site.domain:*.onion`)
+- Post: `title`, `text`, `author`, `language` (full name: `language:english`, never `en`), `thread.replies_count:>10`
+- Topic: `enriched.category` (ransomware, malware, phishing, hacking, data_breach, stealer_logs, carding, crypto, counterfeit, drugs, weapons, extremism, gaming). Write `data_breach` and `stealer_logs` with an underscore.
+- Risk: `enriched.cyber_risk.value:>7`
+- Entities: `enriched.domain.value`, `enriched.email.value` (`*@acme.com`), `enriched.ip.value`, `enriched.cve.value:"CVE-2024-3400"`, `enriched.organization.value`, `enriched.person.value`, `enriched.location.value`
+
+An unknown filter name or value returns 0 results, not an error, and the call is still counted. On 0 results, check the spelling against this list before you report that nothing was found, and remove filters rather than guess new ones.
+
+Examples:
+
+- `"acme.com" AND enriched.category:(ransomware OR data_breach)`
+- `"acme" AND ("initial access" OR "selling access" OR "access for sale")`
+- `enriched.cve.value:"CVE-2024-3400" AND enriched.cyber_risk.value:>5`
 
 ## Using results
 

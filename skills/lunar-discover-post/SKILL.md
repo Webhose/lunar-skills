@@ -1,6 +1,6 @@
 ---
 name: lunar-discover-post
-description: Read one full dark web or cyber post by uuid with the Lunar get_discover_post MCP tool. Use when the user wants the whole post behind a search result or a cited source.
+description: Get one dark web or cyber post by its uuid with the Lunar get_discover_post MCP tool. Use when you already have the uuid of a specific post, for example from a cited source. Not for posts already returned by search_discover.
 metadata:
   lunar-tools: get_discover_post
 ---
@@ -11,8 +11,8 @@ Use the `get_discover_post` tool of the Lunar MCP server. It is read-only and ne
 
 ## How to call
 
-- `uuid`: from `search_discover` or an `ask_dark_web` source.
-- Each lookup counts against a monthly limit. Fetch only posts the user needs, and never one whose full text you already have.
+- `uuid`: the ID of a specific post, for example from an `ask_dark_web` source.
+- Each lookup counts against a monthly limit. Fetch only posts the user needs. `search_discover` results already include the same fields, so do not fetch them again.
 
 ## Using results
 
