@@ -13,6 +13,7 @@ Use the `list_credential_events` tool of the Lunar MCP server. It is read-only.
 
 - "Which credentials leaked this month?", "What is still open for our SSO?", "Show critical infostealer leaks."
 - For stolen session cookies or API keys, use `list_cookie_events` or `list_token_events`.
+- For totals, trends and top lists use `get_credential_dashboard` instead of reading pages.
 
 ## How to call
 

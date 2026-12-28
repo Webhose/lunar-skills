@@ -12,6 +12,7 @@ Use the `list_cookie_events` tool of the Lunar MCP server. It is read-only.
 ## When to use
 
 - "Were any session cookies stolen for our portal?", "Which stolen cookies are still open?"
+- For totals, trends and top lists use `get_cookie_dashboard` instead of reading pages.
 
 ## How to call
 

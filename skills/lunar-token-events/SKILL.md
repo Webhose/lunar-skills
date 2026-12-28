@@ -12,6 +12,7 @@ Use the `list_token_events` tool of the Lunar MCP server. It is read-only.
 ## When to use
 
 - "Do we have leaked AWS keys?", "Which verified tokens are still open?"
+- For totals, trends and top lists use `get_token_dashboard` instead of reading pages.
 
 ## How to call
 

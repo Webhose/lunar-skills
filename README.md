@@ -10,6 +10,9 @@ arguments, and how to read and cite the results. Each is one `SKILL.md` in the [
 | [`lunar-credential-events`](skills/lunar-credential-events/SKILL.md) | `list_credential_events` |
 | [`lunar-cookie-events`](skills/lunar-cookie-events/SKILL.md) | `list_cookie_events` |
 | [`lunar-token-events`](skills/lunar-token-events/SKILL.md) | `list_token_events` |
+| [`lunar-credential-dashboard`](skills/lunar-credential-dashboard/SKILL.md) | `get_credential_dashboard` |
+| [`lunar-cookie-dashboard`](skills/lunar-cookie-dashboard/SKILL.md) | `get_cookie_dashboard` |
+| [`lunar-token-dashboard`](skills/lunar-token-dashboard/SKILL.md) | `get_token_dashboard` |
 | [`lunar-related-events`](skills/lunar-related-events/SKILL.md) | `get_related_events` |
 | [`lunar-discover-search`](skills/lunar-discover-search/SKILL.md) | `search_discover` |
 | [`lunar-discover-post`](skills/lunar-discover-post/SKILL.md) | `get_discover_post` |
@@ -30,13 +33,14 @@ source control.
 
 ## Community plan
 
-The API key, and so the MCP, unlocks after you verify your first domain. There are two separate monthly limits, renewing
+The API key, and so the MCP, unlocks after you verify your first domain. The monthly limits below are separate and renew
 on the 1st (UTC):
 
 | Limit | Allowance | When it is used up |
 | --- | --- | --- |
 | Answers (`ask_dark_web`) | 10 questions, shared with Lunar Answers in the UI | `You've used all 10 Lunar Answers questions...` |
 | All event tools together | 10 calls, every page is one call | `You've used all 10 Lunar tool calls...` |
+| Each dashboard tool | 1 call | `You've used all your get_token_dashboard calls...` (with its tool name) |
 
 `get_dark_web_answer` is not counted. The Discover tools are not available on Community. Without a verified domain the server answers 403, `A verified domain is required`.
 The key does not work for direct API calls (403).
